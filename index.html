@@ -252,16 +252,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
 @media (max-width:760px){.rail,.mini:not(.net){display:none}}
 @media (prefers-reduced-motion: reduce){.term .cur{animation:none}}
 
-/* writing: post list, newest first */
-.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;border-top:1px solid var(--rule)}
-.posts>.post:first-child:nth-last-child(odd){grid-column:1/-1}
-@media (max-width:760px){.posts{grid-template-columns:1fr}}
-.post{display:grid;gap:.45rem;padding-block:1.3rem;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);min-width:0}
-.post-meta{font:var(--s-xs)/1.2 var(--f-mono);color:var(--ink-2);letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.post-title{font-family:var(--f-display);font-size:1.3rem;line-height:1.25;text-wrap:balance}
-.post-more{font-size:var(--s-xs);color:var(--accent-ink)}
-.post:hover .post-title{color:var(--accent)}
-.post:hover .post-more{text-decoration:underline;text-underline-offset:3px}
+/* writing: one link to LinkedIn */
+.writing-cta{display:flex}
 </style>
 </head>
 <body>
@@ -579,73 +571,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
           <p lang="fr">J'écris deux fois par semaine sur LinkedIn : le HPC en pratique et sa sécurité, la génomique pour l'Afrique et l'écosystème de recherche au Sénégal, en français et en anglais.</p>
         </div>
       </div>
-      <div class="posts">
-        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7526570140474224640/" target="_blank" rel="noopener">
-          <span class="post-meta"><time datetime="2026-11-12">12.11.2026</time> · <span lang="en">GPU</span><span lang="fr">GPU</span></span>
-          <span class="post-title" lang="en">Three days on AMD GPUs: the language mattered less than the measurement</span>
-          <span class="post-title" lang="fr">Trois jours sur des GPU AMD&nbsp;: le langage comptait moins que la mesure</span>
-          <span class="post-more"><span lang="en">Read on LinkedIn</span><span lang="fr">Lire sur LinkedIn</span> →</span>
-        </a>
-        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7520772275969871872/" target="_blank" rel="noopener">
-          <span class="post-meta"><time datetime="2026-10-27">27.10.2026</time> · <span lang="en">Genomics</span><span lang="fr">Génomique</span></span>
-          <span class="post-title" lang="en">Shorter blocks: imputing African genomes</span>
-          <span class="post-title" lang="fr">Des blocs plus courts&nbsp;: imputer des génomes africains</span>
-          <span class="post-more"><span lang="en">6-page carousel · Read on LinkedIn</span><span lang="fr">Carrousel de 6 pages · Lire sur LinkedIn</span> →</span>
-        </a>
-        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7519321961572012032/" target="_blank" rel="noopener">
-          <span class="post-meta"><time datetime="2026-10-23">23.10.2026</time> · <span lang="en">Method</span><span lang="fr">Méthode</span></span>
-          <span class="post-title" lang="en">I had bet on the wrong cause</span>
-          <span class="post-title" lang="fr">J'avais parié sur la mauvaise cause</span>
-          <span class="post-more"><span lang="en">8-page carousel · Read on LinkedIn</span><span lang="fr">Carrousel de 8 pages · Lire sur LinkedIn</span> →</span>
-        </a>
-        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7518235443239510016/" target="_blank" rel="noopener">
-          <span class="post-meta"><time datetime="2026-10-20">20.10.2026</time> · <span lang="en">Review</span><span lang="fr">Bilan</span></span>
-          <span class="post-title" lang="en">One month back: a first review</span>
-          <span class="post-title" lang="fr">Un mois après la reprise&nbsp;: premier bilan</span>
-          <span class="post-more"><span lang="en">Read on LinkedIn</span><span lang="fr">Lire sur LinkedIn</span> →</span>
-        </a>
-        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7516423469580980224/" target="_blank" rel="noopener">
-          <span class="post-meta"><time datetime="2026-10-15">15.10.2026</time> · <span lang="en">Ecosystem</span><span lang="fr">Écosystème</span></span>
-          <span class="post-title" lang="en">Computing at home: HPC as a question of sovereignty</span>
-          <span class="post-title" lang="fr">Calculer chez soi&nbsp;: le HPC comme question de souveraineté</span>
-          <span class="post-more"><span lang="en">Read on LinkedIn</span><span lang="fr">Lire sur LinkedIn</span> →</span>
-        </a>
-        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7515697902648893440/" target="_blank" rel="noopener">
-          <span class="post-meta"><time datetime="2026-10-13">13.10.2026</time> · <span lang="en">Genomics</span><span lang="fr">Génomique</span></span>
-          <span class="post-title" lang="en">Ascertainment bias: what the genotyping chip does not see</span>
-          <span class="post-title" lang="fr">Biais d'ascertainment&nbsp;: ce que la puce ne voit pas</span>
-          <span class="post-more"><span lang="en">5-page carousel · Read on LinkedIn</span><span lang="fr">Carrousel de 5 pages · Lire sur LinkedIn</span> →</span>
-        </a>
-        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7513232278815440898/" target="_blank" rel="noopener">
-          <span class="post-meta"><time datetime="2026-10-08">08.10.2026</time> · <span lang="en">Security</span><span lang="fr">Sécurité</span></span>
-          <span class="post-title" lang="en">Securing a job on a shared cluster: as much in the Slurm policy as in the firewall</span>
-          <span class="post-title" lang="fr">Sécurité d'un job&nbsp;: politique Slurm et pare-feu</span>
-          <span class="post-more"><span lang="en">6-page carousel · Read on LinkedIn</span><span lang="fr">Carrousel de 6 pages · Lire sur LinkedIn</span> →</span>
-        </a>
-        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7510738261955321856/" target="_blank" rel="noopener">
-          <span class="post-meta"><time datetime="2026-09-29">29.09.2026</time> · <span lang="en">Optimisation</span><span lang="fr">Optimisation</span></span>
-          <span class="post-title" lang="en">The roofline model: why most scientific codes never reach peak performance</span>
-          <span class="post-title" lang="fr">Le roofline model&nbsp;: pourquoi la plupart des codes scientifiques n'atteignent jamais le pic de calcul</span>
-          <span class="post-more"><span lang="en">6-page carousel · Read on LinkedIn</span><span lang="fr">Carrousel de 6 pages · Lire sur LinkedIn</span> →</span>
-        </a>
-        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7510396578478837760/" target="_blank" rel="noopener">
-          <span class="post-meta"><time datetime="2026-09-28">28.09.2026</time> · <span lang="en">Genomics</span><span lang="fr">Génomique</span></span>
-          <span class="post-title" lang="en">Why genotype imputation has to be rethought for Africa</span>
-          <span class="post-title" lang="fr">Pourquoi l'imputation génotypique doit être repensée pour l'Afrique</span>
-          <span class="post-more"><span lang="en">Read on LinkedIn</span><span lang="fr">Lire sur LinkedIn</span> →</span>
-        </a>
-        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7508094378867851264/" target="_blank" rel="noopener">
-          <span class="post-meta"><time datetime="2026-09-22">22.09.2026</time> · <span lang="en">HPC in the field</span><span lang="fr">HPC terrain</span></span>
-          <span class="post-title" lang="en">Bringing a cluster back to working order, without sudo</span>
-          <span class="post-title" lang="fr">Remettre un cluster en état. Sans sudo.</span>
-          <span class="post-more"><span lang="en">Read on LinkedIn</span><span lang="fr">Lire sur LinkedIn</span> →</span>
-        </a>
-        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:share:7506715080517091328/" target="_blank" rel="noopener">
-          <span class="post-meta"><time datetime="2026-09-18">18.09.2026</time> · <span lang="en">Back to writing</span><span lang="fr">Reprise</span></span>
-          <span class="post-title" lang="en">Engineer by day, PhD candidate by night: why I am writing again</span>
-          <span class="post-title" lang="fr">Ingénieur le jour, doctorant la nuit&nbsp;: pourquoi je reprends la plume</span>
-          <span class="post-more"><span lang="en">Read on LinkedIn</span><span lang="fr">Lire sur LinkedIn</span> →</span>
-        </a>
+      <div class="body-col writing-cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/issa-gueye-122538316/recent-activity/all/" target="_blank" rel="noopener"><span lang="en">Read my posts on LinkedIn</span><span lang="fr">Lire mes posts sur LinkedIn</span> →</a>
       </div>
     </div>
   </section>
@@ -822,6 +749,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
         <div class="mail"><span class="addr">issa.gueye@cineri.sn<span class="tag" lang="en">CINERI — professional</span><span class="tag" lang="fr">CINERI — professionnel</span></span><button class="copy" type="button" data-copy="issa.gueye@cineri.sn"><span lang="en">Copy</span><span lang="fr">Copier</span></button></div>
         <div class="mail"><span class="addr">issa.gueye@aims-senegal.org<span class="tag">AIMS Senegal</span></span><button class="copy" type="button" data-copy="issa.gueye@aims-senegal.org"><span lang="en">Copy</span><span lang="fr">Copier</span></button></div>
         <div class="mail"><span class="addr">gueye.issa5@ugb.edu.sn<span class="tag" lang="en">Université Gaston Berger — PhD</span><span class="tag" lang="fr">Université Gaston Berger — thèse</span></span><button class="copy" type="button" data-copy="gueye.issa5@ugb.edu.sn"><span lang="en">Copy</span><span lang="fr">Copier</span></button></div>
+        <div class="mail"><span class="addr">Issa.Gueye-stg@pasteur.sn<span class="tag" lang="en">Institut Pasteur de Dakar — PhD</span><span class="tag" lang="fr">Institut Pasteur de Dakar — thèse</span></span><button class="copy" type="button" data-copy="Issa.Gueye-stg@pasteur.sn"><span lang="en">Copy</span><span lang="fr">Copier</span></button></div>
       </div>
     </div>
   </section>
