@@ -533,9 +533,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
           <p lang="fr">rocprofv3 et rocprof-compute ont désigné la réduction, réécrite 7 fois plus rapide. rocgdb a trouvé une faute mémoire et un bogue de dimensionnement de grille ; un plantage MPICH a été remonté jusqu'à sa pile d'appels et contourné.</p>
           <span class="verdict v-ok"><span lang="en">bottleneck found, then fixed</span><span lang="fr">goulot trouvé, puis levé</span></span>
         </article>
+        <article class="card">
+          <p class="label"><span lang="en">Memory · NUMA</span><span lang="fr">Mémoire · NUMA</span></p>
+          <p class="q" lang="en">How much memory bandwidth does a full Skylake node, and a full Knights Landing node, really deliver?</p>
+          <p class="q" lang="fr">Quelle bande passante mémoire un nœud Skylake complet, et un nœud Knights Landing complet, délivrent-ils vraiment ?</p>
+          <dl class="pm"><dt lang="en">Predicted</dt><dt lang="fr">Prédit</dt><dd lang="en">≈ 205 GB/s on Skylake at 40 threads; MCDRAM 2 to 3× faster than DDR4</dd><dd lang="fr">≈ 205 Go/s sur Skylake à 40 threads ; MCDRAM 2 à 3× plus rapide que la DDR4</dd><dt lang="en">Measured</dt><dt lang="fr">Mesuré</dt><dd lang="en">153.5 GB/s displayed, 204.7 GB/s of real traffic (80 % of peak); MCDRAM 4.65× DDR4</dd><dd lang="fr">153,5 Go/s affichés, 204,7 Go/s de trafic réel (80 % du plafond) ; MCDRAM 4,65× la DDR4</dd></dl>
+          <p lang="en">The physical model was right, the units were not: STREAM counts 24 bytes per element, write-allocate makes it 32. Binding all memory to one socket gave half of the expected rate, because half the threads then cross the inter-socket link.</p>
+          <p lang="fr">Le modèle physique était juste, pas les unités : STREAM compte 24 octets par élément, le write-allocate en fait 32. Lier toute la mémoire à un seul socket donne la moitié du débit attendu, car la moitié des threads passent alors par le lien entre sockets.</p>
+          <span class="verdict v-gap"><span lang="en">3 of 6 predictions wrong</span><span lang="fr">3 prédictions sur 6 fausses</span></span>
+        </article>
+        <article class="card">
+          <p class="label"><span lang="en">GPU · transfers</span><span lang="fr">GPU · transferts</span></p>
+          <p class="q" lang="en">When does moving data to an A100 pay off?</p>
+          <p class="q" lang="fr">Quand le transfert des données vers une A100 est-il rentable ?</p>
+          <dl class="pm"><dt lang="en">Predicted</dt><dt lang="fr">Prédit</dt><dd lang="en">Transfers take 60–90 % of a vector addition; matrix product 2 to 10× faster on GPU</dd><dd lang="fr">Les transferts prennent 60 à 90 % d'une addition de vecteurs ; produit matriciel 2 à 10× plus rapide sur GPU</dd><dt lang="en">Measured</dt><dt lang="fr">Mesuré</dt><dd lang="en">98.5 % of the time spent in transfers; addition 0.47× (slower than the CPU); 4000² matrix product 4.38× faster</dd><dd lang="fr">98,5 % du temps passé en transferts ; addition à 0,47× (plus lente que le CPU) ; produit matriciel 4000² 4,38× plus rapide</dd></dl>
+          <p lang="en">Right direction, wrong scale. What decides is arithmetic intensity: one FLOP per element never pays for the PCIe round trip, 2n FLOP per output element does.</p>
+          <p lang="fr">Bon sens, mauvaise échelle. C'est l'intensité arithmétique qui décide : une opération par élément ne paie jamais l'aller-retour PCIe, 2n opérations par élément de sortie, si.</p>
+          <span class="verdict v-gap"><span lang="en">amplitude gap</span><span lang="fr">écart d'amplitude</span></span>
+        </article>
+        <article class="card">
+          <p class="label"><span lang="en">Containers · reproducibility</span><span lang="fr">Conteneurs · reproductibilité</span></p>
+          <p class="q" lang="en">Does the same Apptainer definition file give the same image a month later?</p>
+          <p class="q" lang="fr">Le même fichier de définition Apptainer donne-t-il la même image un mois plus tard ?</p>
+          <dl class="pm"><dt lang="en">Measured</dt><dt lang="fr">Mesuré</dt><dd lang="en">The base tag moved from Rocky Linux 9.3 to 9.9; two images of identical size, 62 636 032 bytes, with different package versions inside</dd><dd lang="fr">Le tag de base est passé de Rocky Linux 9.3 à 9.9 ; deux images de taille identique, 62 636 032 octets, avec des versions de paquets différentes</dd></dl>
+          <p lang="en">Pinning the base by digest reproduces the base, not what <code>%post</code> installs from live repositories. Only a checksum tells two images apart, never their size.</p>
+          <p lang="fr">Fixer la base par son digest reproduit la base, pas ce que <code>%post</code> installe depuis des dépôts vivants. Seule une empreinte distingue deux images, jamais leur taille.</p>
+          <span class="verdict v-gap"><span lang="en">hypothesis refined</span><span lang="fr">hypothèse précisée</span></span>
+        </article>
       </div>
-      <p class="note" lang="en">Measured on a virtualised test cluster used to rehearse a production HPC rebuild, without root access. The two GPU entries were measured on AMD Instinct MI300A (AMD Accelerator Cloud) during the AMD course in November 2026. The notebook itself is private; full protocols are available on request.</p>
-      <p class="note" lang="fr">Mesures réalisées sans droits root sur un cluster de test virtualisé servant à répéter la reconstruction d'un cluster HPC de production. Les deux entrées GPU ont été mesurées sur AMD Instinct MI300A (AMD Accelerator Cloud) pendant la formation AMD de novembre 2026. Le carnet est privé ; les protocoles complets sont disponibles sur demande.</p>
+      <p class="note" lang="en">Measured on a virtualised test cluster used to rehearse a production HPC rebuild, without root access. Exceptions: the two AMD GPU entries were measured on Instinct MI300A (AMD Accelerator Cloud) during the AMD course of November 2026; the memory entry on CPU nodes of Taouey, the national cluster; the GPU-transfer entry on an A100 of MeluXina (EuroHPC); the container entry on a workstation. The notebook itself is private; full protocols are available on request.</p>
+      <p class="note" lang="fr">Mesures réalisées sans droits root sur un cluster de test virtualisé servant à répéter la reconstruction d'un cluster HPC de production. Exceptions : les deux entrées GPU AMD ont été mesurées sur Instinct MI300A (AMD Accelerator Cloud) pendant la formation AMD de novembre 2026 ; l'entrée mémoire sur des nœuds CPU de Taouey, le cluster national ; l'entrée transferts GPU sur une A100 de MeluXina (EuroHPC) ; l'entrée conteneurs sur un poste de travail. Le carnet est privé ; les protocoles complets sont disponibles sur demande.</p>
     </div>
   </section>
 
@@ -553,6 +580,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
         </div>
       </div>
       <div class="posts">
+        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7526570140474224640/" target="_blank" rel="noopener">
+          <span class="post-meta"><time datetime="2026-11-12">12.11.2026</time> · <span lang="en">GPU</span><span lang="fr">GPU</span></span>
+          <span class="post-title" lang="en">Three days on AMD GPUs: the language mattered less than the measurement</span>
+          <span class="post-title" lang="fr">Trois jours sur des GPU AMD&nbsp;: le langage comptait moins que la mesure</span>
+          <span class="post-more"><span lang="en">Read on LinkedIn</span><span lang="fr">Lire sur LinkedIn</span> →</span>
+        </a>
+        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7520772275969871872/" target="_blank" rel="noopener">
+          <span class="post-meta"><time datetime="2026-10-27">27.10.2026</time> · <span lang="en">Genomics</span><span lang="fr">Génomique</span></span>
+          <span class="post-title" lang="en">Shorter blocks: imputing African genomes</span>
+          <span class="post-title" lang="fr">Des blocs plus courts&nbsp;: imputer des génomes africains</span>
+          <span class="post-more"><span lang="en">6-page carousel · Read on LinkedIn</span><span lang="fr">Carrousel de 6 pages · Lire sur LinkedIn</span> →</span>
+        </a>
+        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7519321961572012032/" target="_blank" rel="noopener">
+          <span class="post-meta"><time datetime="2026-10-23">23.10.2026</time> · <span lang="en">Method</span><span lang="fr">Méthode</span></span>
+          <span class="post-title" lang="en">I had bet on the wrong cause</span>
+          <span class="post-title" lang="fr">J'avais parié sur la mauvaise cause</span>
+          <span class="post-more"><span lang="en">8-page carousel · Read on LinkedIn</span><span lang="fr">Carrousel de 8 pages · Lire sur LinkedIn</span> →</span>
+        </a>
+        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7518235443239510016/" target="_blank" rel="noopener">
+          <span class="post-meta"><time datetime="2026-10-20">20.10.2026</time> · <span lang="en">Review</span><span lang="fr">Bilan</span></span>
+          <span class="post-title" lang="en">One month back: a first review</span>
+          <span class="post-title" lang="fr">Un mois après la reprise&nbsp;: premier bilan</span>
+          <span class="post-more"><span lang="en">Read on LinkedIn</span><span lang="fr">Lire sur LinkedIn</span> →</span>
+        </a>
+        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7516423469580980224/" target="_blank" rel="noopener">
+          <span class="post-meta"><time datetime="2026-10-15">15.10.2026</time> · <span lang="en">Ecosystem</span><span lang="fr">Écosystème</span></span>
+          <span class="post-title" lang="en">Computing at home: HPC as a question of sovereignty</span>
+          <span class="post-title" lang="fr">Calculer chez soi&nbsp;: le HPC comme question de souveraineté</span>
+          <span class="post-more"><span lang="en">Read on LinkedIn</span><span lang="fr">Lire sur LinkedIn</span> →</span>
+        </a>
+        <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7515697902648893440/" target="_blank" rel="noopener">
+          <span class="post-meta"><time datetime="2026-10-13">13.10.2026</time> · <span lang="en">Genomics</span><span lang="fr">Génomique</span></span>
+          <span class="post-title" lang="en">Ascertainment bias: what the genotyping chip does not see</span>
+          <span class="post-title" lang="fr">Biais d'ascertainment&nbsp;: ce que la puce ne voit pas</span>
+          <span class="post-more"><span lang="en">5-page carousel · Read on LinkedIn</span><span lang="fr">Carrousel de 5 pages · Lire sur LinkedIn</span> →</span>
+        </a>
         <a class="post" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7513232278815440898/" target="_blank" rel="noopener">
           <span class="post-meta"><time datetime="2026-10-08">08.10.2026</time> · <span lang="en">Security</span><span lang="fr">Sécurité</span></span>
           <span class="post-title" lang="en">Securing a job on a shared cluster: as much in the Slurm policy as in the firewall</span>
@@ -609,6 +672,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
               <li>CPU optimisation: SIMD vectorisation (AVX2 / AVX-512), memory hierarchy, profiling with perf, Valgrind and gprof</li>
               <li>Port codes to heterogeneous architectures with CUDA and Kokkos</li>
               <li>Prepare the rebuild of a partner institution's HPC cluster: a user-space toolchain (GCC 16, OpenMPI, HDF5, NetCDF, WRF/WPS) and scripted acceptance tests</li>
+              <li>Write a 12-lesson, step-by-step cluster course (Slurm, job arrays, MPI), first used for a live demonstration in October 2026</li>
               <li>Evaluate HPC software and hardware; write technical documentation</li>
             </ul>
             <ul class="clean" lang="fr">
@@ -616,6 +680,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
               <li>Optimisation CPU : vectorisation SIMD (AVX2 / AVX-512), hiérarchie mémoire, profilage avec perf, Valgrind et gprof</li>
               <li>Portage de codes vers des architectures hétérogènes avec CUDA et Kokkos</li>
               <li>Préparer la reconstruction du cluster HPC d'une institution partenaire : chaîne logicielle en espace utilisateur (GCC 16, OpenMPI, HDF5, NetCDF, WRF/WPS) et tests de recette scriptés</li>
+              <li>Rédiger un cours pas à pas en 12 leçons sur le cluster (Slurm, tableaux de jobs, MPI), utilisé d'abord pour une démonstration en direct en octobre 2026</li>
               <li>Évaluer des solutions logicielles et matérielles HPC ; rédiger la documentation technique</li>
             </ul>
           </div>
@@ -723,6 +788,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
           <h3 lang="en" style="margin-top:1.8rem">Talks &amp; schools</h3><h3 lang="fr" style="margin-top:1.8rem">Communications &amp; écoles</h3>
           <ul class="rows">
             <li><span class="y">2027</span><span lang="en"><em>Artificial Intelligence for Science with AMD</em>, CC-FR Teratec · CASTIEL 3, 19–22 Jan (registered)</span><span lang="fr"><em>Artificial Intelligence for Science with AMD</em>, CC-FR Teratec · CASTIEL 3, 19–22 janv. (inscription validée)</span></li>
+            <li><span class="y">2026</span><span lang="en">“Statistical methods and AI approaches for inferring missing genotypes”, EOBC annual meeting on early-onset breast cancer (December)</span><span lang="fr">« Méthodes statistiques et approches d'IA pour l'inférence des génotypes manquants », réunion annuelle EOBC sur le cancer du sein précoce (décembre)</span></li>
+            <li><span class="y">2026</span><span lang="en">Guest session, introductory R course for Master's students in biology (October)</span><span lang="fr">Séance invitée, cours d'initiation à R pour des étudiants de Master en biologie (octobre)</span></li>
             <li><span class="y">2026</span><span lang="en">SDSAC Workshop, AIMS Senegal (submitted)</span><span lang="fr">Atelier SDSAC, AIMS Sénégal (soumis)</span></li>
             <li><span class="y">2025</span><span lang="en">Machine Learning Summer School (MLSS) · International Conference on Probability and Statistics</span><span lang="fr">Machine Learning Summer School (MLSS) · Conférence internationale de probabilités et statistique</span></li>
             <li><span class="y">2023</span><span lang="en">“Option pricing with Black–Scholes extensions”, AIMS Senegal</span><span lang="fr">« Évaluation d'options et extensions de Black–Scholes », AIMS Sénégal</span></li>
@@ -764,8 +831,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
 <footer>
   <div class="wrap">
     <span>© 2026 Issa Gueye</span>
-    <span lang="en">Plain HTML and CSS, hosted on GitHub Pages. Updated November 2026.</span>
-    <span lang="fr">HTML et CSS simples, hébergé sur GitHub Pages. Mis à jour en novembre 2026.</span>
+    <span lang="en">Plain HTML and CSS, hosted on GitHub Pages. Updated December 2026.</span>
+    <span lang="fr">HTML et CSS simples, hébergé sur GitHub Pages. Mis à jour en décembre 2026.</span>
   </div>
 </footer>
 
